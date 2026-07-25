@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from app.api.router import api_router
 from app.core.config import settings
+from app.core.handlers import register_exception_handlers
 from app.core.logger import get_logger, setup_logging
 
 logger = get_logger(__name__)
@@ -26,6 +27,7 @@ def create_application() -> FastAPI:
         debug=settings.debug,
     )
 
+    register_exception_handlers(app)
     register_routers(app)
 
     logger.info("Application initialized successfully.")
